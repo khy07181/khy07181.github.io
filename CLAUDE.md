@@ -32,6 +32,8 @@ npx quartz build --serve
 ./publish.sh preview    # 발행 없이 로컬 미리보기 (vault 반영 후 serve)
 ./publish.sh sync       # vault→content 동기화만 (커밋·푸시 안 함)
 ```
+- **초안 처리**: 프런트매터에 `draft: true`가 있는 글은 번들 폴더(`img/` 포함)째 content로 복사되지 않습니다(저장소가 공개라 원문·메모가 노출되므로). 제외 목록은 실행 시 출력되며, `--delete`로 content에 남은 기존 초안도 지워집니다.
+- 미리보기에서 초안을 보려면 `INCLUDE_DRAFTS=1 ./publish.sh preview` (기본은 제외).
 
 ### 코드 품질
 ```bash

@@ -13,6 +13,10 @@
 #
 # vault 경로 재정의:  BLOG_VAULT=/path/to/content ./publish.sh
 #
+# 초안: 프런트매터에 `draft: true`가 있는 글은 (번들이면 폴더째) content로 복사하지
+# 않습니다. content는 공개 저장소에 커밋되므로 초안 원문·메모·이미지가 노출되기 때문.
+# 미리보기에서만 포함하려면:  INCLUDE_DRAFTS=1 ./publish.sh preview
+#
 set -euo pipefail
 
 MODE="${1:-publish}"
@@ -35,9 +39,51 @@ if [ ! -d "$VAULT" ]; then
   exit 1
 fi
 
-# vault → repo/content 미러링 (내용 기준, v5의 .gitkeep 보존, Obsidian 잡파일 제외)
+# 프런트매터(첫 --- ~ 다음 ---)에 `draft: true`가 있으면 성공(0)
+is_draft() {
+  awk '
+    NR == 1 { if ($0 !~ /^---[ \t\r]*$/) exit 1; next }
+    /^---[ \t\r]*$/ { exit 1 }
+    /^draft:[ \t]*["\x27]?true["\x27]?[ \t\r]*$/ { found = 1; exit 0 }
+    END { exit !found }
+  ' "$1"
+}
+
+# rsync 패턴 특수문자 이스케이프
+rsync_escape() {
+  printf '%s' "$1" | sed -e 's/[][\\*?]/\\&/g'
+}
+
+# 초안 제외 규칙을 DRAFT_FILTERS 배열에 채운다. 번들(폴더명 == 글 이름, 또는 index.md)은
+# 폴더째(img/ 포함), 단일 md는 파일만 제외. `H`(hide)는 송신 측에서만 가려서
+# --delete가 content에 남은 기존 초안을 지우게 한다.
+DRAFT_FILTERS=()
+collect_drafts() {
+  DRAFT_FILTERS=()
+  # preview 외 모드에서는 무시한다 (환경변수가 남아 있어도 초안이 발행되지 않도록)
+  [ "$MODE" = "preview" ] && [ "${INCLUDE_DRAFTS:-0}" = "1" ] && return 0
+  local f rel dir base target
+  while IFS= read -r -d '' f; do
+    is_draft "$f" || continue
+    rel="${f#"$VAULT"/}"
+    dir="$(dirname "$rel")"
+    base="$(basename "$rel" .md)"
+    if [ "$dir" != "." ] && { [ "$(basename "$dir")" = "$base" ] || [ "$base" = "index" ]; }; then
+      target="/$(rsync_escape "$dir")/"
+    else
+      target="/$(rsync_escape "$rel")"
+    fi
+    DRAFT_FILTERS+=(--filter "H $target")
+    echo "  초안 제외: ${target#/}"
+  done < <(find "$VAULT" -type f -name '*.md' \
+    -not -path '*/.obsidian/*' -not -path '*/.trash/*' -print0)
+}
+
+# vault → repo/content 미러링 (내용 기준, v5의 .gitkeep 보존, Obsidian 잡파일 제외, 초안 제외)
 sync_vault() {
+  collect_drafts
   rsync -a --checksum --delete \
+    ${DRAFT_FILTERS[@]+"${DRAFT_FILTERS[@]}"} \
     --exclude '.git' \
     --exclude '.gitkeep' \
     --exclude '.DS_Store' \
@@ -50,7 +96,10 @@ case "$MODE" in
   preview)
     sync_vault
     echo "▶ 미리보기: vault를 content에 반영했습니다(미커밋). http://localhost:8080/blog"
-    echo "  종료(Ctrl-C) 후 발행하려면 ./publish.sh, 되돌리려면 git checkout -- content"
+    [ "${INCLUDE_DRAFTS:-0}" = "1" ] || echo "  (초안 포함: INCLUDE_DRAFTS=1 ./publish.sh preview)"
+    echo "  종료(Ctrl-C) 후 발행하려면 ./publish.sh"
+    # checkout만으로는 새로 복사된(untracked) 글·초안이 남으므로 clean까지 안내한다
+    echo "  되돌리려면: git restore --source=HEAD --staged --worktree -- content && git clean -fd -- content"
     exec npx quartz build --serve --baseDir blog
     ;;
 
