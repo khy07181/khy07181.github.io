@@ -18,7 +18,7 @@ draft: false
 published: 2026-03-15T23:35:00
 lang: ko
 created: 2026-03-15T00:00
-updated: 2026-09-15T11:05
+updated: 2026-12-08T15:32
 ---
 
 [Obsidian](https://obsidian.md/)은 로컬 기반의 마크다운 노트 앱이자, 지식 관리 도구다.
@@ -35,7 +35,7 @@ updated: 2026-09-15T11:05
 
 ---
 
-## 옵시디언 특징
+## Obsidian 특징
 
 ### 로컬 기반 Markdown
 
@@ -47,9 +47,9 @@ updated: 2026-09-15T11:05
 
 ### 커뮤니티 플러그인
 
-![[obsidian_community_plugin.png]]
+![[obsidian_community_plugin.webp]]
 
-Obsidian은 기본적으로 코어 플러그인도 제공하지만 수천 개의 커뮤니티 플러그인과 오픈 API를 제공한다. 어떤 플러그인을 설치하느냐에 따라 완전히 다른 도구가 된다. 단순한 메모장에서부터 프로젝트 관리 도구, 데이터베이스 등 무엇이든 가능하다.
+Obsidian은 기본 제공되는 코어 플러그인 외에도 수천 개의 커뮤니티 플러그인과 오픈 API를 지원한다. 어떤 플러그인을 설치하느냐에 따라 완전히 다른 도구가 된다. 단순한 메모장에서부터 프로젝트 관리 도구, 데이터베이스 등 무엇이든 가능하다.
 
 대표적인 커뮤니티 플러그인을 몇 가지 소개하면 다음과 같다.
 
@@ -73,7 +73,7 @@ Backlink는 역방향 링크로, 특정 노트를 참조하는 모든 노트를 
 
 그에 비해 아직 귀여운 내 그래프 뷰
 
-![[obsidian_graph_view_me.png|500]]
+![[obsidian_graph_view_me.webp|500]]
 
 ---
 
@@ -93,40 +93,40 @@ iCloud, Google Drive, Dropbox 같은 클라우드 스토리지를 활용하면 �
 
 무한 캔버스 공간에서 리서치, 브레인스토밍, 다이어그램 작업을 할 수 있다. 이미지, 멀티미디어, 웹 콘텐츠를 임베드하고, 노트 카드를 배치하고 연결하면서 아이디어를 시각적으로 정리할 수 있다.
 
-![[obsidian-canvas-cookies.png]]
+![[obsidian-canvas-cookies.webp]]
 
 ### [Bases](https://help.obsidian.md/bases)
 
 커뮤니티 플러그인인 Dataview의 공식 대체 기능으로, 노트를 데이터베이스/테이블 뷰로 관리할 수 있다. frontmatter 속성을 컬럼으로 표시하고, 셀을 편집하면 YAML이 자동으로 업데이트된다.
 - 프로젝트 관리, 독서 목록, 콘텐츠 캘린더 등에 활용할 수 있다.
 
-![[bases-noshadow.png]]
-![[obsidian_bases.png]]
+![[bases-noshadow.webp]]
+![[obsidian_bases.webp]]
 
 ### [Web Clipper](https://obsidian.md/clipper)
 
 브라우저 확장 프로그램을 통해 웹 콘텐츠를 Obsidian 노트로 캡처할 수 있다. 웹 페이지의 전체 또는 일부를 마크다운으로 변환하여 저장한다.
 
-![[obsidian_web_clipper.png]]
+![[obsidian_web_clipper.webp]]
 
 ### [CLI](https://obsidian.md/cli)
 
 터미널에서 노트 읽기, 검색, 쓰기가 가능한 커맨드라인 인터페이스이다. Daily note 열기, 태스크 관리, 템플릿을 활용한 노트 생성 등을 지원한다. GUI 없이 Obsidian Sync를 실행할 수 있어서 서버나 자동화 환경에서 유용하고, AI 에이전트 도구와의 연동도 가능하다.
 
-![[obsidian_cli.png]]
+![[obsidian_cli.webp]]
 
 ### [Mobile](https://obsidian.md/mobile)
 
 iOS와 Android 앱을 제공한다. 데스크톱과 동일한 플러그인과 테마를 지원하며, Sync 또는 클라우드 스토리지를 통해 동기화할 수 있다.
 
-![[obsidian_mobile.png]]
+![[obsidian_mobile.webp]]
 
 ---
 
 ## 마무리
 
 Obsidian은 단순히 Markdown으로 메모를 작성하는 도구에서 끝나지 않는다.
-Markdown은 시작점일 뿐이며, 핵심은 노트들을 서로 연결하고 구조화하여 필요할 때 다시 꺼내 활용할 수 있는 지식의 구조를 만드는 데 있다.
+Markdown은 시작점일 뿐이며, 핵심은 노트들을 서로 연결하고 구조화하여 필요할 때 다시 꺼내 활용할 수 있는 지식 체계를 만드는 데 있다.
 
 이런 관점에서 Obsidian은 단순한 기록 도구가 아니라 생각을 확장하고 정리하는 [Second Brain](https://www.buildingasecondbrain.com/) 도구에 가깝다.
 

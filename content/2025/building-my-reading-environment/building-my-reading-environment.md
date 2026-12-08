@@ -13,12 +13,12 @@ tags:
 draft: false
 published: 2025-11-16
 created: 2025-11-16T21:30
-updated: 2026-10-06T15:24
+updated: 2026-12-08T15:30
 ---
 
 세상에는 책보다 자극적이고 재미있는 것들이 너무 많아져, 예전처럼 자연스럽게 독서에 몰입하기가 점점 어려워지고 있다.
 
-그래도 꾸준히 읽고 싶다는 마음은 늘 있었고, 나만의 지속 가능성 유지를 위한 방법을 계속 찾아왔다.
+그래도 꾸준히 읽고 싶다는 마음은 늘 있었고, 오래 이어갈 수 있는 나만의 방법을 계속 찾아왔다.
 
 자연스럽게 ‘어떤 환경에서 읽어야 오래 이어갈 수 있을까’라는 고민이 생겼다.
 
@@ -56,13 +56,13 @@ pros
 - 보관 공간이 필요 없고 물리적 훼손이 없음
 
 cons
-- 플랫폼, 계정에 종속되고, 소유보다는 무제한 대여에 가까움
+- 플랫폼, 계정에 종속되고, 소유보다는 무기한 대여에 가까움
 - 여러 플랫폼에서 구매하면 책이 흩어져 관리가 어려움
 - PDF·EPUB 변환이 제한되거나 불가능한 경우가 있음
 - 서비스 종료나 정책 변경 시 접근권이 사라질 위험
 - 화면 기반이라 장시간 읽기 시 눈 피로가 발생할 수 있음
 
-위와 같은 장단점을 고려한 결과 종이책을 여전히 좋아하고 전혀 읽지 않는 것은 아니지만, 대부분 전자책을 구매하고 있다.
+위와 같은 장단점을 고려한 결과, 종이책을 여전히 좋아하고 전혀 읽지 않는 것은 아니지만, 대부분 전자책을 구매하고 있다.
 전자책을 PDF나 EPUB으로 변환해 한 플랫폼에서 읽고 백업해두면서, 그동안 아쉬웠던 단점들도 어느 정도 보완할 수 있었다.
 
 ---
@@ -74,9 +74,9 @@ cons
 
 ### Google Play Books
 
-구글 플레이 북은 타 플랫폼과 달리 아래와 같은 방법으로 DRM 해제가 가능하다.
+구글 플레이 북스는 타 플랫폼과 달리 아래와 같은 방법으로 DRM 해제가 가능하다.
 
-1. [Adobe digital edition](https://www.adobe.com/kr/solutions/ebook/digital-editions/download.html) 설치
+1. [Adobe Digital Editions](https://www.adobe.com/kr/solutions/ebook/digital-editions/download.html)(ADE) 설치
 	- `brew install --cask adobe-digital-editions`
 2. [Calibre](https://calibre-ebook.com/) 설치
 	- `brew install --cask calibre`
@@ -85,13 +85,13 @@ cons
 	- appearance - plugin - 파일에서 플러그인 불러오기 - DeDRM_plugin.zip
 
 5. Google Play Books 라이브러리 책 내보내기
-![[Pasted image 20240204110550.png]]
+![[Pasted image 20240204110550.webp]]
 
-6. acsm 파일 ADE로 열기
-	- acsm 파일이 자동으로 pdf 또는 epub 파일로 변경된다.
-7. ADE 기본 저장소(`/Users/hayoung/Documents/Digital Editions`)의 epub 파일을 Calibre로 열기
+6. ACSM 파일 ADE로 열기
+	- ACSM 파일이 자동으로 PDF 또는 EPUB 파일로 변경된다.
+7. ADE 기본 저장소(`/Users/hayoung/Documents/Digital Editions`)의 EPUB 파일을 Calibre로 열기
 	- DeDRM 플러그인이 설치되어 있으면 자동으로 DRM이 해제된다.
-8. EPUB 또는 PDF 등 원하는 형식 변환
+8. EPUB 또는 PDF 등 원하는 형식으로 변환
 
 ### 일반 전자책 플랫폼
 
@@ -99,10 +99,10 @@ DRM 해제가 불가능해 스크린 캡처 후 PDF 또는 EPUB으로 변환해�
 
 #### GUI
 
-1. [cleanshotX](https://cleanshot.com/) 와 [BetterTouchTool](https://folivora.ai/) 로 스크린샷 자동화
+1. [CleanShot X](https://cleanshot.com/)와 [BetterTouchTool](https://folivora.ai/)로 스크린샷 자동화
 2. [Clop](https://lowtechguys.com/clop/)으로 이미지 용량 최적화
-3. Mac 미리보기로 png 파일들을 pdf 파일로 변환
-4. [OwlOCR](https://www.owlocr.com/) 로 OCR 진행
+3. Mac 미리보기로 PNG 파일들을 PDF 파일로 변환
+4. [OwlOCR](https://www.owlocr.com/)로 OCR 진행
 5. [[Readwise Reader]] 업로드 및 iCloud 백업
 
 #### CLI

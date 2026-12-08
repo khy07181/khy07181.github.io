@@ -13,10 +13,10 @@ permalink:
 draft: false
 published: 2025-09-01
 created: 2025-09-01T16:33
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:30
 ---
 
-### LocalStorage
+### localStorage
 
 도메인 단위로 데이터를 영구적으로 저장할 수 있는 API
 
@@ -24,11 +24,11 @@ updated: 2026-09-14T16:52
 
 테마, 언어 설정, 비로그인 상태의 장바구니 등 장기적으로 유지되어야 하는 데이터를 저장하는 데 적합하다.
 
-일반적으로 문자열(String)으로 저장되고 약 5MB 정도의 용량 제한이 있다.
+일반적으로 문자열(String)로 저장되고 약 5MB 정도의 용량 제한이 있다.
 
 서버와 자동으로 연동되지 않으며, XSS 공격에 취약하기 때문에 민감한 정보를 저장하지 않아야 한다.
 
-### SessionStorage
+### sessionStorage
 
 브라우저 탭 단위로 데이터를 저장한다.
 
@@ -48,7 +48,7 @@ updated: 2026-09-14T16:52
 
 HttpOnly 쿠키는 XSS 공격에 강하지만, 클라이언트 측에서 직접 토큰 값을 읽을 수 없기 때문에 SPA 구조에서는 불편함이 생길 수 있다.
 
-이런 경우 localStorage를 사용하는 대신, Refresh Token 만 HttpOnly 쿠키에 저장하고 Access Token은 메모리에서 관리하는 방식을 혼합하여 사용하는 전략도 있다.
+이런 경우 localStorage를 사용하는 대신, Refresh Token만 HttpOnly 쿠키에 저장하고 Access Token은 메모리에서 관리하는 방식을 혼합하여 사용하는 전략도 있다.
 
 ![](https://i.imgur.com/KiNgfmP.png)
 

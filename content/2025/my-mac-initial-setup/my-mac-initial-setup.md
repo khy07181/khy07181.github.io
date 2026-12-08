@@ -14,7 +14,7 @@ tags:
 draft: false
 published: 2025-04-27
 created: 2025-04-27T19:00:00
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:30
 ---
 
 >[!info]
@@ -58,7 +58,7 @@ updated: 2026-09-14T16:52
 
 ### Touch ID 및 암호
 
-- Apple watch로 잠금해제 : OFF -> ON
+- Apple Watch로 잠금 해제 : OFF -> ON
 
 ### 인터넷 계정
 
@@ -88,7 +88,7 @@ fn 키를 누를 때 실행할 동작
 - 무음 클릭 : ON
 - 탭하여 클릭하기 : OFF -> ON
 - 추가 제스처
-	- 앱 Expose
+	- 앱 Exposé
 		- 네 손가락 아래로 쓸어내리기
 
 ## Finder

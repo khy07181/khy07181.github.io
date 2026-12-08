@@ -12,13 +12,13 @@ tags:
 draft: false
 published: 2025-06-08
 created: 2025-06-08T20:38
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:30
 ---
 
 ## KPT
 
 Keep
-- 잘 해온 점, 계속 유지하고 싶은 점.
+- 잘해 온 점, 계속 유지하고 싶은 점.
 - 좋은 흐름을 계속 가져가기 위한 근거를 만든다.
 
 Problem
@@ -60,17 +60,17 @@ Facts
 - 사실
 - 무슨 일이 있었는가?
 
-Feeling
+Feelings
 - 느낀 점, 감정
 - 어떤 느낌이 들었는가?
 
-Finding
+Findings
 - 배운 점, 인사이트
 - 어떤 것을 기억하고 싶은가?
 
 Future Action
 - 향후 액션 아이템
-- 앞으로 무엇을 할 것인지?
+- 앞으로 무엇을 할 것인가?
 
 Feedback
 - 피드백

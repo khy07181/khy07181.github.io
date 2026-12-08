@@ -1,5 +1,5 @@
 ---
-title: RealMySQL 실행계획
+title: RealMySQL 실행 계획
 aliases:
   - RealMySQL 10장
 cover_image: ""
@@ -16,7 +16,7 @@ draft: false
 published: 2026-01-25T22:19:00
 lang: ko
 created: 2026-01-24T22:52
-updated: 2026-09-14T16:52
+updated: 2026-12-08T16:53
 ---
 
 ## 통계 정보
@@ -68,13 +68,13 @@ MySQL 서버의 통계 정보
 
 ## 실행 계획 분석
 
-### id 칼럼
+### id 컬럼
 
 단위(SELECT) 쿼리 식별자
 - `SELECT` 키워드 단위로 부여되는 식별자 값이다.
 - 조인 시에는 id가 증가하지 않고 같지만, 서브쿼리나 UNION 사용 시 id가 증가한다.
 
-### select_type 칼럼
+### select_type 컬럼
 
 각 단위 SELECT 쿼리가 어떤 타입의 쿼리인지 표시되는 컬럼
 - SIMPLE
@@ -95,7 +95,7 @@ MySQL 서버의 통계 정보
 - DERIVED
 	- 단위 SELECT 쿼리의 실행 결과로 메모리나 디스크에 임시 테이블을 생성하는 것을 의미
 - DEPENDENT DERIVED
-	- 해당 테이블이 LATERAL JOIN이 사용된 것을 의미
+	- 해당 테이블이 LATERAL JOIN으로 사용된 것을 의미
 - UNCACHEABLE SUBQUERY
 	- 서브쿼리 결과 캐시가 불가능할 때 표시
 - MATERIALIZED
@@ -110,8 +110,9 @@ MySQL 서버의 통계 정보
 ### partitions 컬럼
 
 - 파티션 테이블에 대한 실행 계획 정보 제공
+
 Partition Pruning
-- 파티션 테이블에서 쿼리 처리에 필요한 파티션만 골라내는 과정이며, 접근한 파티션 목록이 이 칼럼에 표시된다.
+- 파티션 테이블에서 쿼리 처리에 필요한 파티션만 골라내는 과정이며, 접근한 파티션 목록이 이 컬럼에 표시된다.
 
 ### type 컬럼 (접근 방법)
 
@@ -122,7 +123,7 @@ Partition Pruning
 - const
 	- PK나 유니크 키로 1건만 조회 (매우 빠름).
 - eq_ref
-	- 여러 테이블 조인 시 테이블의 PK나 유니크 키로 검색 조건에 사용할 때 사용됨
+	- 조인에서 두 번째 이후 테이블을 PK나 유니크 키로 검색할 때 사용됨
 - ref
 	- 인덱스 종류와 관계없이 동등(Equal) 조건 검색
 	- eq_ref와 달리 조인의 순서와 관계없고, PK나 유니크 키 등의 제약조건도 없다.
@@ -155,7 +156,7 @@ Partition Pruning
 ### key_len 컬럼
 
 - 인덱스의 각 레코드에서 몇 바이트를 사용했는지 표시
-- 다중 칼럼 인덱스에서 몇 번째 칼럼까지 사용했는지 파악 가능하다.
+- 다중 컬럼 인덱스에서 몇 번째 컬럼까지 사용했는지 파악 가능하다.
 
 ### ref 컬럼
 
@@ -178,27 +179,27 @@ Partition Pruning
 - Distinct
 - FirstMatch
 - Full scan on NULL key
-- impossible HAVING
-- impossible WHERE
+- Impossible HAVING
+- Impossible WHERE
 - LooseScan
-- No matching min/max rows
+- No matching min/max row
 - no matching row in const table
 - No matching rows after partition pruning
 - No tables used
 - Not exists
 - Plan isn't ready yet
-- Range checked for each record (index map:N)
+- Range checked for each record (index map: N)
 - Recursive
 - Rematerialize
 - Select tables optimized away
 - Start temporary, End temporary
-- Unique row not found
+- unique row not found
 - Using filesort
-- Using index(커버링 인덱스)
+- Using index (커버링 인덱스)
 - Using index condition
 - Using index for group-by
 - Using index for skip scan
-- Using join buffer(Block Nested Loop), Using join buffer (Batched Key Access), Using join buffer(hash join)
+- Using join buffer (Block Nested Loop), Using join buffer (Batched Key Access), Using join buffer (hash join)
 - Using MRR
 - Using sort_union, Using union, Using intersect
 - Using temporary
@@ -207,7 +208,7 @@ Partition Pruning
 
 ### Extra
 
-실행 계획에서 성능과 관련된 중요한 내부 처리 알고리즘이나 메시지를 표시하는 컬럼입니다.
+실행 계획에서 성능과 관련된 중요한 내부 처리 알고리즘이나 메시지를 표시하는 컬럼이다.
 
 - const row not found
 	- `const` 접근 방법으로 테이블을 읽었으나, 실제로 해당 테이블에 레코드가 1건도 존재하지 않는 경우
@@ -238,29 +239,36 @@ Partition Pruning
 - Plan isn't ready yet
 	- `EXPLAIN FOR CONNECTION` 명령 실행 시, 대상 커넥션에서 아직 쿼리 실행 계획을 수립하지 못한 상태
 - Range checked for each record (index map: N)
-	- 매 레코드마다 인덱스 사용 여부(레인지 스캔 vs 풀 스캔)를 다시 검토하여 처리- Recursive
-	- WITH 구문을 이용한 재귀 CTE(Common Table Expression)가 사용됨- Rematerialize
-	- 래터럴 조인 시 선행 테이블의 레코드별로 서브쿼리를 실행해 결과를 임시 테이블에 새로 저장(구체화)함- Select tables optimized away
+	- 매 레코드마다 인덱스 사용 여부(레인지 스캔 vs 풀 스캔)를 다시 검토하여 처리
+- Recursive
+	- WITH 구문을 이용한 재귀 CTE(Common Table Expression)가 사용됨
+- Rematerialize
+	- 래터럴 조인 시 선행 테이블의 레코드별로 서브쿼리를 실행해 결과를 임시 테이블에 새로 저장(구체화)함
+- Select tables optimized away
 	- MIN() 또는 MAX()만 조회하거나 GROUP BY 없이 COUNT(*)를 조회하는(MyISAM) 쿼리가 인덱스나 메타데이터만으로 최적화되어 처리됨
 - Start temporary, End temporary
-	- 세미 조인의 Duplicate Weed-out 최적화 전략 사용 시 중복 제거를 위해 내부 임시 테이블 사용의 시작과 끝을 의미
+	- 세미 조인의 Duplicate Weedout 최적화 전략 사용 시 중복 제거를 위해 내부 임시 테이블 사용의 시작과 끝을 의미
 - unique row not found
-	- 두 테이블이 각각 유니크(PK 포함) 칼럼으로 아우터 조인을 수행하나, 아우터 테이블에 일치하는 레코드가 없음
+	- 두 테이블이 각각 유니크(PK 포함) 컬럼으로 아우터 조인을 수행하나, 아우터 테이블에 일치하는 레코드가 없음
 - Using filesort
 	- 인덱스를 이용한 정렬이 불가능하여, 조회된 레코드를 소트 버퍼에 복사해 별도로 정렬 작업을 수행
 - Using index (커버링 인덱스)
-	- 데이터 파일을 읽지 않고 인덱스만 읽어서 쿼리를 모두 처리할 수 있음- Using index condition
+	- 데이터 파일을 읽지 않고 인덱스만 읽어서 쿼리를 모두 처리할 수 있음
+- Using index condition
 	- MySQL 옵티마이저가 인덱스 컨디션 푸시 다운(ICP) 최적화를 사용
 - Using index for group-by
 	- GROUP BY 처리를 위해 별도의 정렬 없이 인덱스를 순서대로 읽거나 듬성듬성 읽는 루스 인덱스 스캔을 사용
 - Using index for skip scan
-	- 인덱스 스킵 스캔 최적화를 사용하여 인덱스의 선행 칼럼을 건너뛰고 검색
+	- 인덱스 스킵 스캔 최적화를 사용하여 인덱스의 선행 컬럼을 건너뛰고 검색
 - Using join buffer (Block Nested Loop / Batched Key Access / hash join)
-	- 드리븐 테이블에 적절한 인덱스가 없어 조인 버퍼를 사용하며, 뒤에 표시된 알고리즘(해시 조인 등)으로 처리됨- Using MRR
+	- 드리븐 테이블에 적절한 인덱스가 없어 조인 버퍼를 사용하며, 뒤에 표시된 알고리즘(해시 조인 등)으로 처리됨
+- Using MRR
 	- 여러 개의 키 값을 한 번에 스토리지 엔진으로 전달하고 정렬하여 최소한의 디스크 접근으로 읽는 MRR(Multi Range Read) 최적화를 사용
 - Using sort_union, Using union, Using intersect
-	- `index_merge` 접근 방법 사용 시 두 개 이상의 인덱스 결과를 병합(합집합, 교집합 등)하는 상세 방식- Using temporary
+	- `index_merge` 접근 방법 사용 시 두 개 이상의 인덱스 결과를 병합(합집합, 교집합 등)하는 상세 방식
+- Using temporary
 	- 쿼리 처리 중 중간 결과를 담아 두기 위해 임시 테이블(메모리 또는 디스크)을 사용
 - Using where
-	- 스토리지 엔진에서 읽어온 레코드를 MySQL 엔진 레이어에서 별도로 필터링(체크 조건 처리)함- Zero limit
-	- 쿼리 마지막에 `LIMIT 0`이 사용되어, 데이터 값은 읽지 않고 결과값의 메타데이터만 반환
+	- 스토리지 엔진에서 읽어온 레코드를 MySQL 엔진 레이어에서 별도로 필터링(체크 조건 처리)함
+- Zero limit
+	- 쿼리 마지막에 `LIMIT 0`이 사용되어, 데이터 값은 읽지 않고 결괏값의 메타데이터만 반환

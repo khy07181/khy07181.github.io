@@ -20,7 +20,7 @@ draft: false
 published: 2026-06-21T23:30:00
 lang: ko
 created: 2026-06-21T22:56
-updated: 2026-09-15T11:05
+updated: 2026-12-08T16:54
 ---
 
 [Templater](https://github.com/SilentVoid13/Templater)는 Obsidian에서 템플릿을 더 유연하게 사용할 수 있도록 해주는 커뮤니티 플러그인이다.
@@ -29,7 +29,7 @@ Obsidian에는 기본 Templates 코어 플러그인이 있다. 미리 만들어�
 
 그러나 템플릿을 실제 워크플로우에 붙여 쓰기 시작하면 곧 한계가 보인다.
 
-블로그 글을 만들 때는 제목, permalink, 생성일, 기본 섹션이 필요하다. 데일리 노트에는 날짜와 커서 위치가 중요하다. 독서 노트에는 저자, 카테고리, 읽은 날짜 같은 frontmatter가 들어간다. 매번 손으로 맞추기에는 귀찮고, 이러한 노트들이 늘어나면 형식이 흔들린다.
+블로그 글을 만들 때는 제목, permalink, 생성일, 기본 섹션이 필요하다. 데일리 노트에는 날짜와 커서 위치가 중요하다. 독서 노트에는 저자, 카테고리, 읽은 날짜 같은 frontmatter가 들어간다. 매번 손으로 맞추기는 귀찮고, 이러한 노트들이 늘어나면 형식이 흔들린다.
 
 Templater는 이 지점을 해결한다. 템플릿 안에서 현재 파일 정보, 날짜, 사용자 입력, JavaScript 실행 결과를 계산한 뒤 자동으로 노트에 삽입할 수 있다.
 
@@ -53,11 +53,11 @@ Templater는 템플릿을 "고정된 내용"에서 "실행되는 규칙"으로 �
 
 기본 Templates는 정해둔 텍스트를 삽입하고, `{{title}}`, `{{date}}`, `{{time}}` 같은 제한된 값만 바꿔준다.
 
-Templater는 `2026-09-14` 안에서 값을 계산한다.
+Templater는 `<% %>` 안에서 값을 계산한다.
 
 | 구분     | 기본 Templates           | Templater                      |
 | ------ | ---------------------- | ------------------------------ |
-| 문법     | `{{date}}`, `{{time}}` | `quartz-blog-version-up`          |
+| 문법     | `{{date}}`, `{{time}}` | `<% tp.file.title %>`          |
 | 파일 정보  | 제한적                    | 제목, 생성일, 수정일, 태그 등 활용 가능       |
 | 사용자 입력 | 어려움                    | prompt, suggester 사용 가능        |
 | 조건 분기  | 없음                     | JavaScript로 가능                 |
@@ -71,14 +71,14 @@ Templater는 `2026-09-14` 안에서 값을 계산한다.
 
 ### 파일 정보 넣기
 
-Templater 문법은 `2026-07-06T00:17` 형태를 사용한다.
+Templater 문법은 `<% %>` 형태를 사용한다.
 
 가장 먼저 유용한 것은 파일 제목과 생성 시간이다.
 
 ```md
 ---
-title: 2026-09-14
-created: 2026-09-13
+title: <% tp.file.title %>
+created: <% tp.file.creation_date() %>
 ---
 ```
 
@@ -91,9 +91,9 @@ created: 2026-09-13
 날짜는 템플릿에서 가장 자주 쓰는 값 중 하나다.
 
 ```md
-오늘: 2026-09-15
-어제: <% tp.file.cursor() %>
-내일: quartz-blog-version-up
+오늘: <% tp.date.now("YYYY-MM-DD") %>
+어제: <% tp.date.now("YYYY-MM-DD", -1) %>
+내일: <% tp.date.now("YYYY-MM-DD", 1) %>
 ```
 
 데일리 노트에서는 오늘 날짜뿐 아니라 어제와 내일 노트 링크를 같이 만들 수 있다. 주간 회고나 월간 회고 템플릿에서는 기준 날짜를 바탕으로 기간을 계산하는 식으로도 확장할 수 있다.
@@ -105,7 +105,7 @@ created: 2026-09-13
 템플릿을 적용한 뒤 바로 입력을 시작할 위치를 정할 수 있다.
 
 ```md
-last cursor point : 2026-07-06T00:17
+last cursor point : <% tp.file.cursor() %>
 ```
 
 데일리 노트처럼 템플릿을 적용한 직후 바로 입력해야 하는 노트에서 체감이 크다. 템플릿을 넣은 뒤 마우스로 본문 위치를 다시 찍는 흐름이 사라진다.
@@ -128,13 +128,14 @@ Templater 설정에서 폴더별 템플릿을 지정할 수 있다.
 
 ### JavaScript로 확장하기
 
-Templater는 `` 문법으로 JavaScript를 실행할 수 있다.
+Templater는 `<%* %>` 문법으로 JavaScript를 실행할 수 있다.
 
 ```md
-
+<%*
+const category = tp.file.folder(true).includes("blog") ? "blog" : "note";
+%>
 category:
-  - note
-
+  - <% category %>
 ```
 
 이 기능을 사용하면 파일 제목, frontmatter, 태그, 사용자 입력에 따라 결과를 다르게 만들 수 있다.
@@ -153,13 +154,13 @@ Templater는 기능이 많아서 처음부터 제대로 쓰려고 하면 부담�
 
 | 문법 | 용도 |
 | --- | --- |
-| `2026-09-14` | 파일 제목 넣기 |
-| `2026-09-13` | 생성 시간 넣기 |
-| `<% tp.file.cursor() %>` | 오늘 날짜 넣기 |
-| `undefined` | 하루 전 날짜 넣기 |
-| `undefined` | 입력 시작 위치 정하기 |
+| `<% tp.file.title %>` | 파일 제목 넣기 |
+| `<% tp.file.creation_date() %>` | 생성 시간 넣기 |
+| `<% tp.date.now("YYYY-MM-DD") %>` | 오늘 날짜 넣기 |
+| `<% tp.date.now("YYYY-MM-DD", -1) %>` | 하루 전 날짜 넣기 |
+| `<% tp.file.cursor() %>` | 입력 시작 위치 정하기 |
 
-이 정도가 익숙해지면 그 다음에 `tp.system.prompt()`로 값을 입력받거나, 폴더별 템플릿을 설정하거나, QuickAdd와 연결해보면 된다.
+이 정도가 익숙해지면 그다음에 `tp.system.prompt()`로 값을 입력받거나, 폴더별 템플릿을 설정하거나, QuickAdd와 연결해보면 된다.
 
 ---
 
@@ -180,7 +181,7 @@ Templater는 JavaScript와 시스템 명령을 실행할 수 있다.
 
 ---
 
-### 마무리
+## 마무리
 
 Templater는 새 노트를 만드는 방식을 바꿔준다.
 

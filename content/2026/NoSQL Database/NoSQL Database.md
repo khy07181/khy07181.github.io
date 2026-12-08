@@ -15,7 +15,7 @@ draft: false
 published: 2026-03-01T22:40:00
 lang: ko
 created: 2026-03-01T21:46
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:29
 ---
 
 ## NoSQL Database
@@ -28,11 +28,11 @@ updated: 2026-09-14T16:52
 	- 빠른 읽기/쓰기 성능 요구
 - ACID 원칙을 추구하는 RDB와 달리 NoSQL 데이터베이스는 BASE 원칙을 따른다.
 	- **B**asically **A**vailable
-		- 시스템이 부분적인 장애가 발생하더라도 전체 시스템이 중단되지 않는다.
+		- 시스템에 부분적인 장애가 발생하더라도 전체 시스템이 중단되지 않는다.
 	- **S**oft state
 		- 데이터가 일정 시간 동안 일관되지 않을 수 있다.
 	- **E**ventual consistency
-		- 데이터는 궁극적으로 일관된 상태를 가진다.
+		- 데이터는 궁극적으로 일관된 상태에 도달한다.
 
 ## NoSQL Database의 종류
 
@@ -42,7 +42,7 @@ Key-Value, Document, Wide-Column, Graph 4가지 유형으로 나뉜다.
 
 - 고유한 Key-Value 쌍으로 구성되는 데이터 모델을 사용한다.
 - Caching과 세션 관리에 사용되며 구조가 단순하고 주로 메모리에 데이터를 저장하기 때문에 읽기 및 쓰기 성능이 우수하다.
-- 주요 사용 사례
+- 주요 용도
 	- Caching
 	- 사용자 세션 관리
 - 종류
@@ -85,14 +85,14 @@ Key-Value, Document, Wide-Column, Graph 4가지 유형으로 나뉜다.
 	- 추천 엔진
 	- 경로 탐색
 - 종류
-	- Neo4J
+	- Neo4j
 	- Amazon Neptune
 
 ## NoSQL vs RDB
 
 - 서비스의 특성에 따라 적절한 데이터베이스 유형을 선택해야 한다.
 	- 금융이나 재고처럼 일관성이 중요한 서비스라면 RDB를 사용하는 것이 적절하다.
-	- 초당 수만~수십만 건의 요청이나 전 세계 사용자들이 동시에 접속하는 게임이나 스트리밍 서비스라면 NoSQL을 사용하는 것이 적절하다.
+	- 초당 수만~수십만 건의 요청이 들어오거나 전 세계 사용자가 동시에 접속하는 게임·스트리밍 서비스라면 NoSQL을 사용하는 것이 적절하다.
 - 규모가 있는 서비스에서는 RDB와 NoSQL 각자의 강점이 다르기 때문에 적절히 혼합하여 데이터의 특성에 맞게 하이브리드 구조 또는 Polyglot Persistence 전략을 채택한다.
 
 |         | RDB                          | NoSQL                                 |
@@ -111,5 +111,5 @@ Key-Value, Document, Wide-Column, Graph 4가지 유형으로 나뉜다.
 
 ## Links
 
-- [MongoDB- NoSQL이란?](https://www.mongodb.com/ko-kr/resources/basics/databases/nosql-explained)
+- [MongoDB - NoSQL이란?](https://www.mongodb.com/ko-kr/resources/basics/databases/nosql-explained)
 - [SQL vs NoSQL, 우리 서비스엔 뭐가 정답일까?](https://yozm.wishket.com/magazine/detail/3169/)

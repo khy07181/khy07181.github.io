@@ -1,7 +1,7 @@
 ---
-title: 내가 사용하고 있는 obsidian 플러그인
+title: 내가 사용하고 있는 Obsidian 플러그인
 aliases:
-  - 내가 사용하고 있는 obsidian 플러그인
+  - 내가 사용하고 있는 Obsidian 플러그인
 cover_image: ""
 description: 실제 사용 중인 Obsidian 커뮤니티 플러그인 소개
 permalink: my-obsidian-plugins
@@ -20,7 +20,7 @@ draft: false
 published: 2026-03-29T18:15:00
 lang: ko
 created: 2026-03-29T00:00
-updated: 2026-09-15T11:05
+updated: 2026-12-08T15:31
 ---
 이전 글 [[Obsidian - Sharpen your thinking|Obsidian - Sharpen your thinking]]에서는 Obsidian이 어떤 도구인지 간단히 정리했다.
 
@@ -118,14 +118,14 @@ Obsidian의 기본 검색보다 훨씬 빠르고 정확한 전체 텍스트 검�
 
 ### [Homepage](obsidian://show-plugin?id=homepage)
 
-Obsidian을 열 때 자동으로 지정된 노트를 띄워준다. 나는 Dataview 쿼리가 포함된 홈 노트를 시작 페이지로 설정해서 원하는 뷰를 구성해 한번에 확인한다.
+Obsidian을 열 때 자동으로 지정된 노트를 띄워준다. 나는 Dataview 쿼리가 포함된 홈 노트를 시작 페이지로 설정해서 원하는 뷰를 구성해 한 번에 확인한다.
 
 ### [Notebook Navigator](obsidian://show-plugin?id=notebook-navigator)
 
 파일 탐색기를 노트북 스타일의 UI로 변경해준다. 좌측에 폴더 트리, 우측에 파일 목록을 보여주는 방식으로 탐색이 직관적이다.
 - [Mastering Notebook Navigator for Obsidian - YouTube](https://www.youtube.com/watch?v=BewIlG8wLAM)
 	- 설명보다 영상이 더 이해가 쉽다.
-![[notebook-navigator.png]]
+![[notebook-navigator.webp]]
 
 ### [Remember Cursor Position](obsidian://show-plugin?id=remember-cursor-position)
 
@@ -134,7 +134,7 @@ Obsidian을 열 때 자동으로 지정된 노트를 띄워준다. 나는 Datavi
 ### [Jump to Link](obsidian://show-plugin?id=mrj-jump-to-link)
 
 화면에 보이는 링크나 헤더에 단축키로 빠르게 이동할 수 있다. Vim의 EasyMotion과 유사한 방식으로 동작한다.
-![[jump_to_link.png]]
+![[jump_to_link.webp]]
 
 ### [File Explorer Note Count](obsidian://show-plugin?id=file-explorer-note-count)
 
@@ -178,7 +178,7 @@ Obsidian의 Vim 모드에서 `.obsidian.vimrc` 파일을 통해 키 매핑을 �
 
 ### [Obsidian Git](obsidian://show-plugin?id=obsidian-git)
 
-vault 전체를 Git으로 관리할 수 있게 해주는 플러그인이다. commit, push, pull 을 자동으로 설정할 수 있어서 별도의 조작 없이도 변경 사항이 원격 저장소에 백업된다. 버전 관리와 기기 간 동기화를 동시에 해결할 수 있는 실용적인 방법이다.
+vault 전체를 Git으로 관리할 수 있게 해주는 플러그인이다. commit, push, pull을 자동으로 설정할 수 있어서 별도의 조작 없이도 변경 사항이 원격 저장소에 백업된다. 버전 관리와 기기 간 동기화를 동시에 해결할 수 있는 실용적인 방법이다.
 
 ### [Readwise Official](obsidian://show-plugin?id=readwise-official)
 
@@ -210,7 +210,7 @@ AI를 활용해 현재 노트와 의미적으로 연관된 다른 노트들을 �
 
 ### [Tag Wrangler](obsidian://show-plugin?id=tag-wrangler)
 
-태그를 우클릭해서 이름 변경, 병합, 삭제 등을 일괄 처리할 수 있다. 태그 구조를 리팩토링하거나 정리할 때 하나하나 수동으로 바꿀 필요가 없어진다.
+태그를 우클릭해서 이름 변경, 병합, 삭제 등을 일괄 처리할 수 있다. 태그 구조를 리팩터링하거나 정리할 때 하나하나 수동으로 바꿀 필요가 없어진다.
 
 ---
 

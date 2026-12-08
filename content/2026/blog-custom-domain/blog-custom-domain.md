@@ -19,14 +19,14 @@ draft: false
 published: 2026-10-11T21:36:00
 lang: ko
 created: 2026-10-07T09:38
-updated: 2026-11-18T09:57
+updated: 2026-12-08T16:54
 ---
 
 ## 블로그 주소 변경하기
 
 블로그의 주소를 `khy07181.github.io` 에서 `dochigarden.com/blog` 로 변경했다.
 
-언젠가 나만의 도메인 주소를 가지고 싶기도 했고 [[Cloister — A quiet Cloisterfor focused work|Cloister]] 를 소개할 사이트가 필요해 `dochigarden.com` 이라는 도메인을 샀는데, 블로그도 그 아래로 옮겨오기로 했다.
+언젠가 나만의 도메인 주소를 가지고 싶기도 했고 [[Cloister — A quiet Cloister for focused work|Cloister]] 를 소개할 사이트가 필요해 `dochigarden.com` 이라는 도메인을 샀는데, 블로그도 그 아래로 옮겨오기로 했다.
 
 그리고 도메인을 연결하고 싶었던 이유는 또 있었다.
 블로그를 만든 뒤로 1년 넘게 Google Search Console 에서 sitemap 이 `가져올 수 없음` 상태였다.
@@ -42,11 +42,11 @@ sitemap 파일도 정상이고, robots.txt 도 정상이고, 같은 sitemap 이 
 
 ---
 
-## sub domain vs sub directory
+## subdomain vs subdirectory
 
 도메인 아래에 블로그를 두는 방법은 크게 두 가지다.
 
-|         | sub domain : `blog.dochigarden.com` | sub directory : `dochigarden.com/blog` |
+|         | subdomain : `blog.dochigarden.com` | subdirectory : `dochigarden.com/blog` |
 | ------- | ----------------------------------- | -------------------------------------- |
 | 설정 난이도  | 쉬움 (GitHub Pages가 바로 지원, CNAME 하나)  | 경로를 나눠주는 리버스 프록시·엣지 라우팅이 필요            |
 | 호스팅     | GitHub Pages 그대로                    | 보통 루트 사이트와 같은 플랫폼에서 처리                 |
@@ -158,7 +158,7 @@ Worker는 코드 없이 정적 파일만 서빙하는 assets-only로 만들었�
 `khy07181.github.io` 같은 user site에 커스텀 도메인을 걸면, 그 아래 project site들까지 전부 그 도메인으로 넘어간다.
 
 앱 업데이트 피드가 엉뚱한 곳으로 리다이렉트돼서 앱 업데이트가 깨질 뻔했다.
-- ~~블로그 옮기다가 앱 업데이트를 망가뜨릴 뻔 했다.~~
+- ~~블로그 옮기다가 앱 업데이트를 망가뜨릴 뻔했다.~~
 
 대안: 페이지마다 리다이렉트 스텁 만들기
 
@@ -172,7 +172,7 @@ GitHub Pages는 서버 쪽 301을 할 수 없다. 그래서 빌드된 페이지�
 
 ### 5. giscus 댓글 이사시키기
 
-[giscus](https://giscus.app/ko) 는 댓글을 GitHub Discussions에 저장하고, 페이지 URL을 기준으로 어떤 Discussion이 어떤 페이지 것인지 찾는다. URL이 바뀌면 기존 댓글이 안 보이게 된다.
+[giscus](https://giscus.app/ko) 는 댓글을 GitHub Discussions에 저장하고, 페이지 URL을 기준으로 어떤 Discussion이 어떤 페이지의 것인지 찾는다. URL이 바뀌면 기존 댓글이 안 보이게 된다.
 
 Quartz의 giscus 설정은 기본이 strict 모드였다. strict 모드에서는 Discussion 제목이 아니라, 본문에 숨겨진 `sha1(페이지 URL)` 값으로 찾는다.
 
@@ -191,7 +191,7 @@ Quartz의 giscus 설정은 기본이 strict 모드였다. strict 모드에서는
 
 ### 6. Search Console 다시 등록하기
 
-![[gsc_sitemap_success.png]]
+![[gsc_sitemap_success.webp]]
 
 제출한 당일에 바로 성공..! 페이지 36개를 전부 발견했다.
 
@@ -205,10 +205,10 @@ Quartz의 giscus 설정은 기본이 strict 모드였다. strict 모드에서는
 
 블로그 자체를 옮기는 건 금방이었고, 옛 주소에 남아 있던 것들(검색 색인, RSS 구독, 댓글, 다른 앱의 피드)을 챙기는 데 시간이 대부분 들었다.
 
-그래도 성공적으로 블로그 도메인을 변경하고 sitemap도 등록되었다.
+그래도 성공적으로 블로그 도메인을 변경했고 sitemap도 등록되었다.
 
 정리하면
-- 도메인을 블로그 전용으로 쓴다면 sub domain + GitHub Pages CNAME이 제일 간단하다
+- 도메인을 블로그 전용으로 쓴다면 subdomain + GitHub Pages CNAME이 제일 간단하다
 - 하위 경로(`/blog`)로 두고 싶다면 루트 사이트와 같은 플랫폼에서 경로 라우팅 (Cloudflare라면 Worker 라우트)
 - github.io user site에 CNAME을 걸기 전에, 아래 project site들이 있는지 확인
 - giscus를 쓴다면 댓글도 같이 이사시켜야 한다

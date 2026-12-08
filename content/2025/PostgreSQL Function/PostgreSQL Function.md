@@ -13,12 +13,12 @@ permalink:
 draft: false
 published: 2025-11-30
 created: 2025-11-30T21:21:00
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:30
 ---
 
-PostgreSQL 을 꽤 오래 써왔지만 함수를 만들어서 사용해 본 적은 처음인 것 같다.
+PostgreSQL을 꽤 오래 써왔지만 함수를 만들어서 사용해 본 것은 이번이 처음인 것 같다.
 
-PostgreSQL 에서 함수를 생성하여 사용하는 방법
+PostgreSQL에서 함수를 생성하여 사용하는 방법
 
 ```sql
 CREATE [OR REPLACE] FUNCTION function_name ([parameter1 data_type [, parameter2 data_type, ...]]) 
@@ -52,9 +52,9 @@ END;
 $$ LANGUAGE plpgsql;
 ```   
 
-간단한 함수는 대부분 이미 기본적으로 지원하지만 다음과 같이 원하는 기능을 가지는 함수를 만들 수도 있다.
+간단한 함수는 대부분 기본으로 제공되지만 다음과 같이 원하는 기능을 가지는 함수를 만들 수도 있다.
 
-문자열을 받아 제외시키고 싶은 문자열들을 제외시키는 함수
+문자열에서 원하는 단어들을 제거하는 함수
 
 ```sql
 CREATE FUNCTION exclude_words(name text, excluded_words text[])  

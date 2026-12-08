@@ -1,5 +1,5 @@
 ---
-title: Obsidian plugin - quick switcher++
+title: Obsidian plugin - Quick Switcher++
 aliases:
   - Quick Switcher++
   - Switcher++
@@ -21,7 +21,7 @@ draft: false
 published: 2026-05-24T20:45:00
 lang: ko
 created: 2026-05-24T20:45
-updated: 2026-09-15T11:05
+updated: 2026-12-08T15:31
 ---
 
 [Quick Switcher++](https://github.com/darlal/obsidian-switcher-plus)는 Obsidian의 기본 [Quick Switcher](https://obsidian.md/help/plugins/quick-switcher)(`cmd + o`)를 확장해주는 커뮤니티 플러그인이다.
@@ -53,13 +53,13 @@ Quick Switcher++는 기본 Quick Switcher의 가벼운 사용감을 유지하면
 ### Recent tabs
 
 ![[quick_switcher_recent_tabs.png]]
-- 기본 standard 모드로 켜면 최근 노트가 표시된다.
+- 기본(standard) 모드로 열면 최근에 연 노트가 표시된다.
 
 ### Search Headings
 
 ![[quick_switcher_search_headings.gif]]
 
-- 기본 Quick Switcher는 파일명을 기준으로 검색하지만, heading을 기준으로도 검색할 수 있다.
+- 기본 Quick Switcher는 파일명을 기준으로 검색하지만, 헤더를 기준으로도 검색할 수 있다.
 - 기본 설정에서는 `#`를 입력하면 Headings mode로 전환된다.
 
 ### Symbol Navigation
@@ -72,7 +72,7 @@ Quick Switcher++는 기본 Quick Switcher의 가벼운 사용감을 유지하면
 
 ### Editor Navigation
 
-![[quick_switcher_navigate_open_editors.png]]
+![[quick_switcher_navigate_open_editors.webp]]
 - 기본 trigger인 `edt `를 사용하면 현재 열려 있는 editor나 side panel 사이를 이동할 수 있다.
 - Obsidian에서 작업하다 보면 파일 탐색기, backlinks, outline, local graph, 여러 개의 노트 탭이 동시에 열려 있을 때가 많다. 이때 마우스로 탭을 찾는 대신 검색으로 바로 이동할 수 있다.
 - 노트를 많이 열어두고 글을 쓰거나, 참고 자료를 여러 개 펼쳐놓고 정리하는 사람이라면 특히 유용하다.
@@ -88,7 +88,7 @@ Quick Switcher++는 기본 Quick Switcher의 가벼운 사용감을 유지하면
 ![[quick_switcher_relative_items.png]]
 - `~` trigger를 사용하면 선택한 노트와 관련된 항목을 볼 수 있다.
 - 관련 항목에는 outgoing link, backlink, 같은 파일 시스템 위치의 노트 등이 포함된다.
-- Graph View는 전체 구조를 보는 데 좋지만, 실제 작업 중에는 지금 보고 있는 노트와 직접 연결된 몇 개의 노트만 빠르게 확인하고 싶을 때 유용하다.
+- Graph View는 전체 구조를 보는 데 좋지만, 실제 작업 중 지금 보고 있는 노트와 직접 연결된 몇 개의 노트만 빠르게 확인하고 싶을 때는 이 기능이 더 유용하다.
 
 ---
 
@@ -105,12 +105,12 @@ Quick Switcher++는 기본 Quick Switcher의 가벼운 사용감을 유지하면
 | `'`      | Bookmark 검색            |
 | `vault ` | Vault 열기               |
 
-모든 기능을 처음부터 다 쓸 필요는 없지만 `#`, `@`, `edt ` 정도만 익숙해져도 충분히 가치가 있다.
+모든 기능을 처음부터 다 쓸 필요는 없지만 `#`, `@`, `edt ` 정도에만 익숙해져도 충분히 가치가 있다.
 나머지는 작업 방식에 맞게 천천히 붙여가면 된다.
 
 ---
 
-### 마무리
+## 마무리
 
 Quick Switcher++는 화려한 기능을 추가한다기보다, Obsidian에서 가장 자주 하는 행동인 이동을 더 정교하게 만들어준다.
 

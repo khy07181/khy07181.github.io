@@ -20,7 +20,7 @@ draft: false
 published: 2026-08-02T22:31:00
 lang: ko
 created: 2026-08-02T22:31
-updated: 2026-09-15T11:05
+updated: 2026-12-08T16:53
 ---
 
 [Hookmark](https://hookproductivity.com/)는 macOS에서 파일, 이메일, 웹페이지, 노트, 태스크처럼 서로 다른 앱에 흩어져 있는 항목들을 링크로 연결해주는 도구다.
@@ -41,7 +41,7 @@ Obsidian을 쓰다 보면 `[[위키링크]]`로 노트를 연결하는 방식에
 
 ## 어떻게 동작하는가
 
-![[hookmark_link.png |1000]]
+![[hookmark_link.webp|1000]]
 
 사용의 시작점은 컨텍스트 창 하나다. 어떤 앱에서든 전역 단축키(기본값은 `⌃H`, 또는 `⇧⌘Space`)를 누르면, 지금 보고 있는 항목(열어둔 문서, 읽고 있는 메일, 보고 있는 웹페이지)을 인식한 작은 창이 뜬다. 이 창에는 현재 항목과 함께, 그 항목에 연결해둔(hooked) 다른 항목들이 목록으로 보인다. 창 안에서 화살표 키로 연결된 항목을 따라 계속 이동할 수도 있다.
 
@@ -53,8 +53,9 @@ Obsidian을 쓰다 보면 `[[위키링크]]`로 노트를 연결하는 방식에
 
 **Hook to New**는 현재 항목에 대한 새 노트를 원하는 앱에 만들면서 동시에 연결까지 해준다. 논문 PDF를 읽다가 이 명령을 실행하면 Obsidian에 새 노트가 생기고, 노트 본문에는 PDF로 돌아가는 링크가 붙고, 둘은 서로 hook으로 연결된다. 자료에 대한 메모를 시작하는 동작이 한 번으로 줄어든다.
 
-hookmark의 양방향 링크
+Hookmark의 양방향 링크
 ![[hookmark_two_way_link.png]]
+
 ---
 
 ## 세부적인 완성도
@@ -81,8 +82,8 @@ Obsidian 사용자라면 Hookmark가 채워주는 빈자리가 명확하다. 노
 
 링크의 견고함이 더 필요하다면 선택지가 두 가지 있다. [Advanced URI](https://github.com/Vinzent03/obsidian-advanced-uri) 플러그인을 사용하도록 설정하면 노트 frontmatter의 고유 ID 기반으로 링크가 만들어져서 vault 안에서 파일을 옮겨도 링크가 유지되고, `hook://file` 스킴을 사용하면 vault 밖으로 파일을 옮기거나 나중에 다른 도구로 갈아타도 살아남는 링크가 된다. 자세한 내용은 [공식 Obsidian 연동 문서](https://hookproductivity.com/help/integration/using-hook-with-obsidian/)에 정리되어 있다.
 
-지금 작성하고 있는 obsidian 블로그 글에도 Hookmark 관련 링크나 파일들을 hooking 해놓았다.
-![[hookmark_hooking.png |1000]]
+지금 작성하고 있는 Obsidian 블로그 글에도 Hookmark 관련 링크나 파일들을 hooking 해놓았다.
+![[hookmark_hooking.webp|1000]]
 
 ---
 

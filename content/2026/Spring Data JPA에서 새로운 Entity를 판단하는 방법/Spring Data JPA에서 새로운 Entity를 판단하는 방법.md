@@ -14,11 +14,11 @@ draft: false
 published: 2026-02-08T21:40:00
 lang: ko
 created: 2026-02-08T21:18
-updated: 2026-09-14T16:52
+updated: 2026-12-08T15:29
 ---
 
 - Spring Data JPA의 save 메서드는 엔티티의 신규 여부(`isNew`)에 따라 persist 또는 merge를 선택적으로 실행한다.
-- 이 내부 동작을 정확히 이해하지 못하면 직접 ID를 할당하는 환경에서 merge가 호출되어 불필요한 SELECT 쿼리가 발생하는 성능 저하를 겪을 수 있다.
+- 이 내부 동작을 정확히 이해하지 못하면 직접 ID를 할당하는 환경에서 merge가 호출되어 불필요한 SELECT 쿼리가 발생해 성능이 저하될 수 있다.
 - `save()` 메서드의 내부 코드를 보면 `entityInformation.isNew(entity)` 호출 결과에 따라 분기 처리된다.
 
 ```java
@@ -79,7 +79,7 @@ public boolean isNew(T entity) {
 
 ### 직접 ID를 할당한다면?
 
-- 키 생성 전략을 사용하지 않고 직접 ID를 할당하는 경우 새로운 entity로 간주되지 않는다.
+- 키 생성 전략을 사용하지 않고 직접 ID를 할당하는 경우 새로운 엔티티로 간주되지 않는다.
 - `@GeneratedValue`를 사용하면 DB 저장 시점에 ID가 생성되므로 `save()` 호출 시 ID는 `null`이다.
 	- `isNew()`가 `true`
 - Application에서 ID를 직접 할당(`@Id`만 사용)하는 경우, `save()`를 호출하기 전에 이미 ID 값이 존재하게 된다.

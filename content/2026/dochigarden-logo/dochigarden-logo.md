@@ -18,18 +18,18 @@ draft: false
 published: 2026-10-25T23:55:00
 lang: ko
 created: 2026-10-25T23:00
-updated: 2026-11-18T09:58
+updated: 2026-12-08T16:54
 ---
 
 ## dochigarden 로고 만들기
 
 [[blog-custom-domain|블로그 주소를 dochigarden.com 아래로 옮기고]] 나서 생각해보니, 정작 dochigarden 에는 대표 이미지나 로고가 없었다.
 
-브라우저 탭에는 기본 아이콘이 뜨고, 링크를 공유하면 미리보기 이미지도 안 나왔다. [[Cloister — A quiet Cloisterfor focused work|Cloister]] 는 앱 아이콘이 있는데, 그 앱을 만드는 dochigarden 은 아무 이미지가 없는 상태였다.
+브라우저 탭에는 기본 아이콘이 뜨고, 링크를 공유하면 미리보기 이미지도 안 나왔다. [[Cloister — A quiet Cloister for focused work|Cloister]] 는 앱 아이콘이 있는데, 그 앱을 만드는 dochigarden 은 아무 이미지가 없는 상태였다.
 
 그래서 로고를 만들었다.
 
-![[dochigarden-mark.png|480]]
+![[dochigarden-mark.webp|480]]
 
 고슴도치 한 마리가 새싹을 보고 있는 모양이다.
 
@@ -37,7 +37,7 @@ updated: 2026-11-18T09:58
 
 ## dochigarden 의 이름
 
-dochigarden 은 도치가 자라는 정원이다. 도치는 딸 정원이의 태명에서 가져온 이름이고, garden 은 정원 이름 그 자체이자, 도치인 정원이가 자라는 공간이라는 의미다.
+dochigarden 은 도치가 자라는 정원이다. 도치는 딸 정원이의 태명에서 가져온 이름이고, garden 은 '정원'이라는 이름 그 자체이자, 도치인 정원이가 자라는 공간이라는 의미다.
 - 사이트 푸터에도 처음부터 `Made with care by 도치 · Dochi` 라고 적어뒀다.
 
 사이트 자체도 정원 컨셉으로 되어 있다.
@@ -65,19 +65,19 @@ Claude와 컨셉을 같이 생각해봤다.
 - 옆모습으로 바꾸고 코앞에 새싹을 두는 안 → 구도는 좋은데 이번엔 쥐 같았다
 - 몸 외곽선을 없애고 가시만 남긴 안 → 가시 17개, 15개, 21개를 놓고 비교하다가 점점 복잡해졌다
 
-![[logo-roughs.png]]
+![[logo-roughs.webp]]
 
-보다 보니 너무 복잡해지는 것 같아서, 그냥 반원에 점 하나 찍고 가시 몇 개 붙이고 앞에 새싹 하나만 구성했다.
+보다 보니 너무 복잡해지는 것 같아서, 그냥 반원에 점 하나 찍고 가시 몇 개 붙이고 앞에 새싹 하나만 두는 구성으로 했다.
 
 그중에서 가시를 몸에서 살짝 띄운 안을 골랐다. Claude는 해 뜨는 모양처럼 보일 수 있다고 두 번이나 말했는데 (가시를 8개로 늘리니까 더 그랬다), 내 눈에는 괜찮아 보여서 그대로 갔다.
 - ~~눈이 있으니까 고슴도치다.~~
-- 가시가 8개인 이유는 정원이가 8월생이라 의미부여 했다.
+- 가시가 8개인 건 정원이가 8월생이라서 의미를 부여한 것이다.
 
 결국 처음 후보 넷 어디에도 없던, 반원 하나 + 점 하나 + 가시 8개 + 새싹 하나로 결정했다.
 
 최종안은 파이썬 스크립트로 SVG를 만들었다. 반원, 가시, 새싹 위치가 전부 좌표라서 라이트 / 다크 / 파비콘 같은 변형도 같은 스크립트로 한 번에 뽑았다.
 
-![[logo-variants.png]]
+![[logo-variants.webp]]
 
 ## 적용
 
@@ -91,7 +91,7 @@ Claude와 컨셉을 같이 생각해봤다.
 
 왠지 모르게 로고 이미지를 만들고 나니 [dochigarden](https://dochigarden.com/) 이 이뻐져서 괜히 기분이 좋았다.
 
-# Links
+## Links
 
 - [dochigarden](https://dochigarden.com/)
 - [dochigarden brand](https://dochigarden.com/brand/) : 로고 파일과 사용 규칙

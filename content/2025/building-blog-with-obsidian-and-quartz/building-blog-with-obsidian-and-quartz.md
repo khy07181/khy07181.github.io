@@ -14,22 +14,22 @@ tags:
 draft: false
 published: 2025-02-23
 created: 2025-02-23T20:51
-updated: 2026-09-14T16:52
+updated: 2026-12-08T17:17
 ---
 
 # 어떤 블로그를 만들고 싶을까
 
 만들어야지 만들어야지 생각만 하다 드디어 블로그를 만들었다.
 
-블로그를 만들게 된다면 wiki 형식으로 만들지 사람들과 공유하고 싶은 주제에 대한 형식으로 만들지 고민을 많이 했다.
+블로그를 만들게 된다면 wiki 형식으로 만들지, 사람들과 공유하고 싶은 주제를 글로 쓰는 형식으로 만들지 고민을 많이 했다.
 
 지식 관리 도구로 [Obsidian](https://obsidian.md/) 을 사용하고 있는데 고민 끝에 일반적인 내용은 [Obsidian vault](https://github.com/khy07181/vault) 에 기록하고, 공유하고 싶은 내용을 블로그로 포스팅하도록 결정했다.
 
-아마 개발과 비개발 구분하지 않고 글을 작성해서 올릴 예정이다.
+아마 개발과 비개발을 구분하지 않고 글을 작성해서 올릴 예정이다.
 
 # 블로그 플랫폼 비교
 
-Github 블로그를 만들어 보고 싶은 생각이 있어서 Tistory, Velog, Medium 등과 같이 자체 플랫폼이 있는 곳은 후보에서 제외했다.
+GitHub 블로그를 만들어 보고 싶은 생각이 있어서 Tistory, Velog, Medium 등과 같이 자체 플랫폼이 있는 곳은 후보에서 제외했다.
 
 (~~그래서 사실상 SSG 비교..~~)
 
@@ -37,11 +37,11 @@ Github 블로그를 만들어 보고 싶은 생각이 있어서 Tistory, Velog, 
 
 사내 위키 용도로 데모 정도까지 만들어보기도 했고, 개인적으로 팬(?)인 [haril](https://haril.dev/) 님이 만든 obsidian 플러그인 [o2](https://github.com/songkg7/o2)가 있기 때문에 사용하고 싶어서 가장 먼저 고려했다.
 
-그래서인지 Jekyll, Gatsby, Hugo 등은 굳이 선택지에서 제외했다.
+그래서 Jekyll, Gatsby, Hugo 등은 선택지에서 제외했다.
 - Hugo 는 꽤 괜찮은 것 같기도..?
 	- [Integerous](https://github.com/Integerous) 님의 [Hugo 로 Github 블로그 만들기](https://github.com/Integerous/Integerous.github.io)
 
-블로그 뿐만 아니라 문서를 작성하기에도 매력적으로 느껴졌지만 이왕이면 obsidian 의 그래프 뷰나 위키 링크를 그대로 사용하고 싶었기 때문에 아쉽게도 패스했다.
+블로그뿐만 아니라 문서를 작성하기에도 매력적으로 느껴졌지만 이왕이면 obsidian 의 그래프 뷰나 위키 링크를 그대로 사용하고 싶었기 때문에 아쉽게도 패스했다.
 
 참고 자료도 많고 SEO 나 통계 등 좀 더 블로그에 어울리는 기능이 필요하면 언젠가 이사 가보고 싶다.
 
@@ -68,13 +68,13 @@ Obsidian vault 를 publish 할 수 있도록 해주는 static site generator
 
 블로그에 특화된 도구가 아니어서 아쉬운 점도 있지만, Obsidian을 폭넓게 지원하기도 하고 꾸준히 업데이트도 되고 있었다.
 
-Obsidian 에서의 노트 작성과 구분없이 사용할 수 있다는 점이 가장 좋았고, 블로그를 오래 운영하면서 글이 쌓이면 쌓일수록 그래프 뷰나 위키 링크를 통한 글들의 연결 관계가 더욱 의미 있어질 것 같다.
+Obsidian 에서의 노트 작성과 구분 없이 사용할 수 있다는 점이 가장 좋았고, 블로그를 오래 운영하면서 글이 쌓이면 쌓일수록 그래프 뷰나 위키 링크를 통한 글들의 연결 관계가 더욱 의미 있어질 것 같다.
 
 ---
 
 # Obsidian + Quartz 로 블로그 만들기
 
-![[Pasted image 20250223155738.png]]
+![[Pasted image 20250223155738.webp]]
 
 ## Quartz 설치하기
 
@@ -101,7 +101,7 @@ npx quartz create
 
 4. github pages hosting
 
-블로그 글을 작성해서 푸시하면 Github Actions 를 통해 자동으로 배포되도록 `quartz/.github/workflows` 경로에 다음과 같이 deploy.yml 파일을 작성한다.
+블로그 글을 작성해서 푸시하면 GitHub Actions 를 통해 자동으로 배포되도록 `quartz/.github/workflows` 경로에 다음과 같이 deploy.yml 파일을 작성한다.
 
 ```yaml
 name: Deploy Quartz site to GitHub Pages
@@ -169,7 +169,7 @@ Obsidian vault 와 blog content 를 분리해서 관리하고 싶지만 글은 �
 
 `npx quartz sync` 명령어로 작업 내역을 저장소에 반영하고 블로그에 글을 게시할 수 있다.
 
-![[Pasted image 20250223160343.png]]
+![[Pasted image 20250223160343.webp]]
 
 ## [댓글 기능 구현](https://quartz.jzhao.xyz/features/comments)
 
@@ -191,11 +191,11 @@ afterBody: [
 
 ## 최근 글 목록 기능 구현
 
-Quartz 에는 index.md 가 메인 페이지 역할을 한다.
+Quartz 에서는 index.md 가 메인 페이지 역할을 한다.
 
 메인 페이지에는 최근 글 목록이 나오는 것이 좋을 것 같아 찾아보니 기본적으로 [Recent Notes](https://quartz.jzhao.xyz/features/recent-notes) 를 보여주는 컴포넌트가 존재했다.
 
-그러나 해당 컴포넌트를 적용하면 모든 글에서 최근 글 목록이 표시되기 때문에 Home 역할을 하는 index.md 파일에만 적용될 수 있도록 컴포넌트를 작성하고, default 레이아웃에 적용하면 전체 글 중 index.md 파일에 대해서만 최근 글 목록이 표현된다.
+그러나 해당 컴포넌트를 적용하면 모든 글에서 최근 글 목록이 표시되기 때문에 Home 역할을 하는 index.md 파일에만 적용될 수 있도록 컴포넌트를 작성하고, default 레이아웃에 적용하면 전체 글 중 index.md 파일에 대해서만 최근 글 목록이 표시된다.
 - 이외에도 원하는 컴포넌트 구성이 있다면 커스텀하게 추가 가능하다
 	- [Creating your own Quartz components](https://quartz.jzhao.xyz/advanced/creating-components)
 
@@ -221,7 +221,7 @@ export default RecentNotesForIndex
 
 ```ts {2,10}
 // quartz.layout.ts
-import RecentNotesForIndex from "./quartz/components/RecnetNotesForIndex"
+import RecentNotesForIndex from "./quartz/components/RecentNotesForIndex"
 
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
@@ -246,7 +246,7 @@ export const defaultContentPageLayout: PageLayout = {
 }
 ```
 
-![[Pasted image 20250223172159.png]]
+![[Pasted image 20250223172159.webp]]
 
 ## 후기
 
