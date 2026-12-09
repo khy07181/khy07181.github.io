@@ -198,7 +198,15 @@ button#desktop-explorer {
     }
   }
 
-  > #explorer-ul {
+  // The tab view wrappers sit between #explorer-content and #explorer-ul, so Quartz's
+  // global `div:has(> .overflow)` rule would turn the year wrapper into a non-scrollable
+  // clip box. Let #explorer-content be the only scroll container.
+  > [data-explorer-view] {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  #explorer-ul {
     max-height: none;
   }
 }
